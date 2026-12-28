@@ -1,0 +1,8 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.staging.json
+!src/
+!src/*.ts
+src/server.ts

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FixLoop Voice · Repair review</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.8 6.5M3 5v7h7"/></symbol>
+    <symbol id="computer" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c0 8 9 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a20 20 0 0 1-7-7l2-2z"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7m-7-7v15"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3a1 1 0 0 1 1.5 0L21 5.5a1 1 0 0 1 0 1.5L8 20zM14 6l4 4"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M12 2v20m5-15c-1-4-10-4-10 1 0 5 10 2 10 8 0 5-9 5-10 1"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.8 6.5M3 5v7h7m2-5v5l4 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="/logo.svg" width="36" height="36" alt="">FixLoop<span>Voice</span></div>
+    <div class="tools">
+      <span id="mode"><svg><use href="#computer"/></svg>Local demo</span>
+      <button id="reset" disabled><svg><use href="#reset-icon"/></svg>Reset<span> demo</span></button>
+      <a id="back" href="/" hidden>Local demo</a>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">Work order <span aria-hidden="true">/</span> <span id="unit"></span></p>
+      <h1 id="repair">Repair review</h1></div>
+      <svg class="kitchen" viewBox="0 0 300 120" fill="none" aria-hidden="true">
+        <path fill="#e9eae1" d="M22 103q13-64 81-64c52 0 59-39 117-28s57 60 53 92"/>
+        <g stroke="#faf9f5" stroke-width="2">
+          <path d="M28 71h249M59 39h207M162 21v82m50-95v95m50-73v73M112 38v65M62 38v65"/>
+        </g>
+        <g stroke="#225448" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 103h256m6 0h9"/>
+          <path fill="#fffef9" d="M84 103v-9h151v9zM108 94V49a23 23 0 1 1 46 0v9h-10v-9a13 13 0 1 0-26 0v45z"/>
+          <path fill="#a8ccbb" d="M104 94V77h18v17zm38-42h14v7h-14z"/>
+          <path d="M103 83h-8V71m-6 0h12"/>
+          <path fill="#ff9a63" d="M149 67c-3 5-6 8-6 12a6 6 0 0 0 12 0c0-4-4-7-6-12z"/>
+          <path fill="#ffc29a" d="M198 94V76c0-6-6-6-6-11V48h21v17c0 5-6 5-6 11v18z" transform="rotate(180 202.5 71)"/>
+          <path d="M202 47v-6h-13v3M192 73h21m-21 9h21"/>
+          <path fill="#ffb681" d="M39 81h29l-4 22H43z"/>
+          <path fill="#8bb7a1" d="M51 81Q28 75 29 57q20 4 22 24zm3 0q1-25 24-28-2 22-24 28z"/>
+          <path d="M53 80Q44 59 56 44q10 12 0 24" fill="#c4dcca"/>
+          <path d="M229 24v13m-6-6.5h12m2 8v6m-3-3h6" stroke="#d77741"/>
+        </g>
+      </svg>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="layout">
+      <section class="call panel" aria-labelledby="call-title">
+        <div class="call-head">
+          <div class="phone"><svg><use href="#phone"/></svg></div>
+          <div><h2 id="call-title">Call transcript</h2><p id="contractor"></p></div>
+          <svg class="wave" viewBox="0 0 100 34" fill="none" stroke-width="3" aria-hidden="true">
+            <path d="M3 16v2m6-6v10m6-14v18m6-13v8m6-16v24m6-27v30m6-21v12m6-9v6m6-11v16m6-20v24m6-18v12m6-8v4m6-10v16m6-13v10m6-7v4m6-3v2"/>
+          </svg>
+        </div>
+        <div id="transcript" role="log" aria-label="Call transcript" tabindex="0"></div>
+        <form id="composer">
+          <label for="message">Reply as contractor</label>
+          <div class="options">
+            <button type="button" id="first" disabled><svg><use href="#quote"/></svg>Quote $180</button>
+            <button type="button" id="correct" disabled><svg><use href="#edit"/></svg>Correct to $280</button>
+            <button type="button" id="confirm" disabled><svg><use href="#check"/></svg><span>Confirm</span></button>
+          </div>
+          <div class="entry">
+            <input id="message" type="text" autocomplete="off" maxlength="500" placeholder="Type a contractor reply…" disabled required>
+            <button id="send-message" aria-label="Send contractor reply" disabled><svg><use href="#send"/></svg></button>
+          </div>
+        </form>
+        <p id="end" hidden></p>
+      </section>
+      <aside>
+        <section class="review panel" aria-labelledby="quote-title">
+          <div class="quote">
+            <div class="row"><h2 id="quote-title">Contractor quote</h2><span id="status" role="status">Loading</span></div>
+            <div class="price"><strong id="amount">—</strong><span id="old"></span></div>
+          </div>
+          <div class="owner">
+            <h2><svg id="badge"><use href="#lock"/></svg>Owner decision</h2>
+            <p id="guidance">Loading the work order…</p>
+            <button id="review" class="primary" hidden>Review quote</button>
+          </div>
+        </section>
+        <section class="audit panel" aria-labelledby="activity-title">
+          <h2 id="activity-title"><svg><use href="#history"/></svg>Approval history</h2>
+          <ol id="events" tabindex="0"></ol>
+        </section>
+      </aside>
+    </div>
+    <footer id="notice">Simulated call with sample data. No calls, payments or dispatches are made.</footer>
+  </main>
+  <dialog id="decision" aria-labelledby="decision-title">
+    <form method="dialog">
+      <button class="close" aria-label="Cancel"><svg><use href="#close"/></svg></button>
+      <h2 id="decision-title">Review as owner</h2>
+      <p id="details"></p>
+      <p id="effect"></p>
+      <div class="actions">
+        <button type="button" id="decline">Decline</button>
+        <button type="button" id="approve" class="primary">Approve</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
