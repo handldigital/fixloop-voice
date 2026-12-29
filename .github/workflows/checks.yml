@@ -24,6 +24,18 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - run: node --import tsx scripts/check-staging.ts
+      - name: Check DynamoDB durability and signed requests across restarts
+        run: |
+          container=$(docker run --rm -d -p 127.0.0.1::8000 amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86 -jar DynamoDBLocal.jar -inMemory -sharedDb)
+          trap 'docker stop "$container" >/dev/null' EXIT
+          port=$(docker port "$container" 8000/tcp | cut -d: -f2)
+          for attempt in {1..30}; do
+            if curl -s -o /dev/null "http://127.0.0.1:$port/"; then break; fi
+            sleep 1
+          done
+          node --import tsx scripts/check-dynamo.ts "$port"
+          node --import tsx scripts/check-staging.ts "$port"
       - name: Build and verify the isolated voice service
         run: |
           docker build --platform linux/amd64 -t fixloop-voice:ci .

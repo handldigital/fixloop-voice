@@ -11,17 +11,25 @@
     "start": "tsx src/server.ts",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.staging.json"
+    "build": "tsc -p tsconfig.staging.json",
+    "preview:judge": "tsx scripts/judge-preview.ts",
+    "preview": "tsx scripts/preview.ts",
+    "owner:setup": "tsx scripts/setup-owner.ts",
+    "check:staging": "npm run build && tsx scripts/check-staging.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1080.0",
+    "@aws-sdk/lib-dynamodb": "3.1080.0",
+    "@twilio/voice-sdk": "2.19.2",
+    "sharp": "0.35.5",
     "twilio": "^6.4.1",
     "ws": "^8.23.4"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/ws": "^8.18.2",
-    "typescript": "^7.1.2",
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "license": "MIT"
 }

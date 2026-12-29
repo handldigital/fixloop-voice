@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Quote review · FixLoop Voice</title>
+  <link rel="icon" href="/judge-logo.svg">
+  <link rel="stylesheet" href="/judge.css">
+  <script src="/judge.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/judge-logo.svg" alt="" width="38" height="38">FixLoop <span>Voice</span></div>
+    <span class="tag">Judge rehearsal</span>
+  </header>
+  <main>
+    <aside aria-label="Repair details">
+      <div class="eyebrow">Plumbing <span>·</span> Unit 4B</div>
+      <h2>Kitchen sink leak</h2>
+      <svg class="drawing" viewBox="0 0 350 205" fill="none" aria-hidden="true">
+        <g stroke="#8ccab6" stroke-dasharray="3 6" opacity=".5">
+          <path d="M0 165H350M0 40H350M68 0V205M278 0V205"/>
+          <circle cx="175" cy="101" r="90"/>
+        </g>
+        <g stroke="#e2fff5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M56 102H290M56 110H290M75 110l10 29q4 11 17 11h137q12 0 16-11l10-29" fill="#286455"/>
+          <path d="M101 101V57c0-45 69-46 69 0v9h-13v-9c0-29-42-29-42 0v44M94 101v-8h28v8M154 66h19v7h-19z" fill="#327561"/>
+          <path d="M118 82h19l12-8M147 150v8h40v-8M160 158v11c0 25 40 25 40 0v-6h14v7c0 43-68 43-68 0v-6M113 138h51"/>
+          <path d="M193 127l49-50c-6-18 8-37 27-34l-15 16 4 12 13 4 16-16c4 21-16 35-34 29l-48 50c-8 9-21-2-12-11Z" stroke="#ffb484" fill="#174b40"/>
+          <path d="M199 132h1" stroke="#ffb484" stroke-width="5"/>
+        </g>
+        <path d="M163 78c-1 5-7 9-7 14a7 7 0 0 0 14 0c0-5-6-9-7-14Z" fill="#ffb484"/>
+      </svg>
+      <ol aria-label="Review progress">
+        <li data-step="1" aria-current="step">Confirm by phone</li>
+        <li data-step="2">Review the price</li>
+        <li data-step="3">Hear the result</li>
+      </ol>
+    </aside>
+    <section>
+      <div id="pair">
+        <h1 tabindex="-1">Enter your review code</h1>
+        <p>Stay on the call as the plumber. Confirm the total out loud, then enter the eight digits you hear.</p>
+        <form id="pair-form">
+          <label for="code">One-time review code</label>
+          <input id="code" required pattern="[0-9]{8}" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="00000000" aria-describedby="hint">
+          <small id="hint">The code expires in two minutes.</small>
+          <button type="submit">Open quote <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div id="review" hidden>
+        <h1 tabindex="-1">Review the quote</h1>
+        <p>The plumber confirmed this total. You’re reviewing it as the simulated owner.</p>
+        <div class="price">
+          <small>Confirmed total</small>
+          <strong id="total"></strong>
+          <div id="history">Replaces <s id="old"></s></div>
+        </div>
+        <div id="choose" class="actions">
+          <button id="approve">Approve quote</button>
+          <button id="decline" class="secondary">Decline quote</button>
+        </div>
+        <div id="confirm" hidden>
+          <p id="confirm-text"></p>
+          <div class="actions">
+            <button id="submit"></button>
+            <button id="back" class="secondary">Go back</button>
+          </div>
+        </div>
+        <small id="remaining"></small>
+      </div>
+      <div id="result" hidden>
+        <div class="check" aria-hidden="true">✓</div>
+        <h1 id="outcome" tabindex="-1"></h1>
+        <p>Listen for the decision on the same call. No visit or payment has been arranged.</p>
+        <button id="again" class="secondary">Review another call</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+  </main>
+  <footer>Fictional repair only. This page has no access to the real owner dashboard.</footer>
+</body>
+</html>
