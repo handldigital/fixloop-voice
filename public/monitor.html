@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call supervision · FixLoop Voice</title>
+  <link rel="icon" href="/owner/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/owner/repairs.css">
+  <script defer src="/owner/voice-sdk.js"></script>
+  <script defer src="/owner/monitor.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="/owner"><img src="/owner/logo.svg" width="34" height="34" alt="">FixLoop <span>Voice</span></a>
+    <a href="/owner/repairs">← Repairs</a>
+  </nav></header>
+  <main style="max-width:840px">
+    <div class="bar">
+      <h1>Call supervision</h1>
+      <button id="refresh">Refresh</button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <section class="panel facts" aria-labelledby="device">
+      <p class="cap">Twilio Voice · Browser</p>
+      <h2 id="device">Browser offline</h2>
+      <p>Register to receive a handoff. Your microphone stays off until you accept the transferred call. You can listen without registering.</p>
+      <div class="actions">
+        <button id="register" disabled>Register this browser</button>
+        <button id="unregister" hidden>Disconnect browser</button>
+      </div>
+    </section>
+    <section class="panel facts" style="margin-top:16px" aria-labelledby="eligible">
+      <p class="cap">Consented rehearsal callbacks</p>
+      <h2 id="eligible">Available calls</h2>
+      <p>Use headphones. Live audio is played directly in this browser. This page does not record audio.</p>
+      <p id="status" role="status">Checking call availability…</p>
+      <div id="calls"></div>
+      <div class="actions">
+        <button id="stop" hidden>Stop listening</button>
+        <button id="transfer" hidden>Take over…</button>
+      </div>
+      <div id="confirm" hidden>
+        <hr>
+        <h3>End the assistant conversation?</h3>
+        <p>The assistant will leave this call. Accept the incoming transfer here to speak with the participant. The assistant cannot rejoin.</p>
+        <div class="actions">
+          <button id="request" class="primary">Request transfer</button>
+          <button id="cancel">Keep listening</button>
+        </div>
+      </div>
+      <div id="ring" hidden>
+        <hr>
+        <h3>Incoming handoff</h3>
+        <p>Accept to share your microphone with the participant.</p>
+        <div class="actions">
+          <button id="accept" class="primary">Accept and speak</button>
+          <button id="reject">Decline</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="mute" hidden>Mute</button>
+        <button id="hangup" hidden>End call</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

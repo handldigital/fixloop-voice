@@ -33,9 +33,9 @@ for (let i=0;i<40;i++){
   try {await check('/health',200); break;} catch(e){if(i===39) throw e;await wait(200);}
 }
 assert.notEqual(process.getuid(),0);
-for (const name of ['.env','public','src','dist/server.js','tests','.git']) assert.ok(!existsSync(name));
+for (const name of ['.env','src','dist/server.js','tests','.git']) assert.ok(!existsSync(name));
 await check('/ready',active?200:503);
-for(const path of ['/', '/api/session','/.env','/api/session?live=1']) await check(path,404);
+for(const path of ['/','/owner','/owner/app.js','/api/owner/calls','/api/session','/.env','/api/session?live=1']) await check(path,404);
 const form={AccountSid:process.env.TWILIO_ACCOUNT_SID || 'test', CallSid:'CA'+'b'.repeat(32)};
 const post=(signature)=>fetch(base+'/twilio/voice',{method:'POST',body:new URLSearchParams(form),headers:{'x-twilio-signature':signature}});
 assert.equal((await post('bad')).status,active?403:503);

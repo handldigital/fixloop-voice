@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listening room · FixLoop Voice</title>
+  <link rel="icon" href="/owner/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/owner/repairs.css">
+  <link rel="stylesheet" href="/owner/supervision.css">
+  <script defer src="/owner/supervision.js"></script>
+</head>
+<body>
+  <header><nav>
+    <span class="brand"><img src="/owner/logo.svg" width="34" height="34" alt="">FixLoop <span>Voice</span></span>
+    <a href="/owner/repairs" id="back" hidden>← Repair workspace</a>
+  </nav></header>
+  <main>
+    <p class="cap">Unit 4B · Local rehearsal</p>
+    <h1>Listening room</h1>
+    <p id="status" role="status">Preparing your session…</p>
+    <p id="error" role="alert" hidden></p>
+    <section class="panel" id="intro" hidden>
+      <h2 id="title"></h2>
+      <p id="intro-text"></p>
+      <p>Practice with fictional details only. This room uses direct browser audio for up to 10 minutes. No phone calls or audio recordings. Sent text is saved in the repair history.</p>
+      <label><input type="checkbox" id="consent"><span id="terms"></span></label>
+      <button id="start-room" class="primary" disabled></button>
+    </section>
+    <div id="live" hidden>
+      <section id="invitation" class="panel" hidden>
+        <h2>Invite one participant</h2>
+        <p>Open this single-use link in a different browser profile on this computer. Use headphones to avoid feedback.</p>
+        <div class="row"><input id="link" aria-label="One-time invitation" readonly><button id="copy">Copy link</button></div>
+      </section>
+      <div class="room">
+        <section class="station">
+          <p id="badge">Waiting for audio</p>
+          <h2 id="mode">Connecting</h2>
+          <p id="mic">Your microphone is off.</p>
+          <button id="play" hidden>Enable sound</button>
+          <button id="request" hidden>Ask supervisor</button>
+          <button id="switch" hidden>Take over</button>
+          <button id="leave">End session</button>
+          <audio id="audio" autoplay playsinline></audio>
+        </section>
+        <section class="panel">
+          <p class="cap" id="role"></p>
+          <h2>Assistant conversation</h2>
+          <p id="hint"></p>
+          <div id="events" role="log" aria-label="Assistant transcript" tabindex="0"></div>
+          <p id="prompt" hidden></p>
+          <button id="speak" hidden>Hear latest prompt</button>
+          <form id="reply" hidden>
+            <div class="row">
+              <input id="text" aria-label="Reply to assistant" placeholder="Type a reply…" autocomplete="off" maxlength="500" required>
+              <button type="submit" id="send" class="primary">Send</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

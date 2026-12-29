@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Repair workspace · FixLoop Voice</title>
+  <link rel="icon" href="/owner/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/owner/repairs.css">
+  <script defer src="/owner/mic.js"></script>
+  <script defer src="/owner/repairs.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a href="/owner" class="brand"><img src="/owner/logo.svg" width="34" height="34" alt="">FixLoop <span>Voice</span></a>
+    <a href="/owner">← Owner dashboard</a>
+  </nav></header>
+  <main>
+    <div class="bar">
+      <h1>Repair workspace</h1>
+      <div class="actions">
+        <a id="monitor" href="/owner/monitor.html" target="_blank" rel="noopener" hidden>Monitor test call ↗</a>
+        <select id="cases"  aria-label="Choose a rehearsal" hidden></select>
+        <button type="button" id="refresh" hidden>Refresh</button>
+        <button type="button" id="start" class="primary" hidden>+ New repair</button>
+      </div>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <section id="welcome" class="panel">
+      <p class="cap">Unit 4B · Practice scenario</p>
+      <h2>From a leaking sink to a verified repair</h2>
+      <p>Take the tenant, plumber and owner roles in one conversation. Check for hazards, correct a quote, approve a visit window and ask the tenant whether the leak has stopped.</p>
+      <p id="welcome-status" role="status">Checking your session…</p>
+      <a href="/owner" id="login" hidden>Sign in to continue →</a>
+    </section>
+    <div id="workspace" hidden>
+      <aside>
+        <section class="card">
+          <p class="cap" id="case-id"></p>
+          <h2>Kitchen sink leak</h2>
+          <div class="quote"><div><p class="cap">Repair quote</p><strong id="amount"></strong></div><span id="quote-status"></span></div>
+          <p id="last-total"></p>
+        </section>
+        <div class="panel stages">
+          <h3>Repair progress</h3>
+          <ol id="progress"></ol>
+        </div>
+        <p class="note">Practice only. No dispatch, payment or entry authorized.</p>
+      </aside>
+      <section class="panel session" aria-label="Repair conversation">
+        <div class="session-head"><div><p class="cap" id="step"></p><h2 id="role"></h2></div><span id="call-status" role="status"></span></div>
+        <div id="next-step" role="status"></div>
+        <div id="transcript" role="log" tabindex="0" aria-label="Conversation history"></div>
+        <div id="summary" role="status" hidden></div>
+        <form id="reply-form">
+          <div id="voice-controls"></div>
+          <div id="examples" aria-label="Suggested replies"></div>
+          <div class="composer">
+            <input id="reply" aria-label="Reply" required maxlength="500" autocomplete="off">
+            <button class="primary" id="send" type="submit">Send ↑</button>
+          </div>
+          <div class="options">
+            <button type="button" id="interrupt">Interrupt readback</button>
+            <button type="button" id="unavailable">Simulate no answer</button>
+          </div>
+        </form>
+        <div id="phone" hidden>
+          <label><input type="checkbox" id="consent"> <span id="consent-label"></span></label>
+          <button id="callback" type="button" disabled>Call test phone</button>
+        </div>
+        <div id="pin" hidden></div>
+      </section>
+      <aside class="tools" aria-label="Repair details">
+        <section class="panel facts">
+          <p class="cap">Property record</p>
+          <h3 id="unit"></h3>
+          <p id="history"></p>
+          <hr>
+          <p class="cap">Plumbing contact</p>
+          <h3 id="provider"></h3>
+          <p id="provider-note"></p>
+          <hr>
+          <p class="cap">Visit · Central time</p>
+          <h3 id="visit"></h3>
+          <p id="visit-note"></p>
+        </section>
+        <section class="panel facts" id="photo-panel">
+          <p class="cap">Repair photo</p>
+          <h3 id="photo-state"></h3>
+          <p id="photo-description"></p>
+          <img id="photo" hidden alt="Submitted repair evidence">
+          <div class="actions">
+            <button id="request-photo" hidden>Create upload link</button>
+            <a id="upload" target="_blank" rel="noopener noreferrer" hidden>Open upload page ↗</a>
+            <button id="accept-photo" class="primary" hidden>Accept photo</button>
+            <button id="reject-photo" hidden>Reject</button>
+          </div>
+        </section>
+        <section id="supervisor" class="panel facts" hidden>
+          <p class="cap">Live assistance</p>
+          <h3>Listening room</h3>
+          <p>With consent, listen to a browser participant and take over the conversation.</p>
+          <a id="room-link">Open listening room →</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -49,7 +49,7 @@ test('signed TwiML and Relay handshake, partial prompts, interruption, and corre
   const callSid = 'CA' + 'b'.repeat(32);
   const server = voice(new Service(db),{ origin,token,account });
   const url = await start(server);
-  t.after(() => {server.close();db.close();});
+  t.after(() => {server.drain();server.close();db.close();});
   const form = {AccountSid:account,CallSid:callSid};
   const webhook = (sig:string) => fetch(url + '/twilio/voice',{
     method:'POST',body:new URLSearchParams(form),headers:{'x-twilio-signature':sig}
